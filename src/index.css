@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* DARK MODE - Neutral Gray Palette (Default) */
+  color-scheme: dark;
+  --color-bg-base: #1a1a1a;
+  --color-surface: #282828;
+  --color-recessed: #1c1c1c;
+  --color-border-strong: #323232;
+  --color-border-soft: #282828;
+
+  --color-text-primary: #f0f0f0;
+  --color-text-secondary: #b0b0b0;
+  --color-text-tertiary: #808080;
+
+  --color-accent: #6b9ab8;
+  --color-accent-tan: #b89a75;
+  --color-success: #6b9a6b;
+  --color-warning: #b89a6b;
+  --color-error: #b86b6b;
+  --color-amber: #b89a6b;
+  --color-purple: #8b6bb8;
+
+  /* Chrome (sidebar + topbar) — same as surface in dark mode */
+  --color-chrome-bg: #1c1c1c;
+  --color-chrome-text: #f0f0f0;
+  --color-chrome-text-muted: #808080;
+  --color-chrome-border: #323232;
+  --color-chrome-icon-bg: #282828;
+  --color-chrome-hover: #2d2d2d;
+  --color-card-header-bg: #1c1c1c;
+  --color-card-header-text: #b0b0b0;
+}
+
+:root.light {
+  /* LIGHT MODE - Deloitte Inspired Palette */
+  color-scheme: light;
+  --color-bg-base: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-recessed: #fafafa;
+  --color-border-strong: #1a1a1a;
+  /* Assuming on black surface / generic strong */
+  --color-border-soft: #e0e0e0;
+
+  --color-text-primary: #2d2d2d;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+
+  --color-accent: #1976d2;
+  /* Info/Low blue */
+  --color-accent-tan: #f57c00;
+  /* High/Warning orange mapped */
+  --color-success: #86BC24;
+  /* Deloitte Green */
+  --color-warning: #f9a825;
+  /* Medium amber */
+  --color-error: #d32f2f;
+  /* Critical/Error red */
+  --color-amber: #f9a825;
+  --color-purple: #7b1fa2;
+  /* False positive purple */
+
+  /* Chrome (sidebar + topbar) — true black in light mode */
+  --color-chrome-bg: #000000;
+  --color-chrome-text: #ffffff;
+  --color-chrome-text-muted: #999999;
+  --color-chrome-border: #1a1a1a;
+  --color-chrome-icon-bg: #1a1a1a;
+  --color-chrome-hover: #1a1a1a;
+  --color-card-header-bg: #1a1a1a;
+  --color-card-header-text: #999999;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-recessed);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* Focus rings */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Transitions */
+.transition-fast {
+  transition: all 150ms ease;
+}
+
+/* Slide panel animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight 200ms ease;
+}
+
+/* Subtle fade in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 200ms ease;
+}
+
+/* Typing cursor for AI chat */
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background: var(--color-accent);
+  animation: blink 1s infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+/* Confidence bar */
+.confidence-bar-track {
+  background: var(--color-recessed);
+  border-radius: 4px;
+  height: 6px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.confidence-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Table row hover */
+.table-row-hover:hover {
+  background-color: rgba(107, 154, 184, 0.06);
+  cursor: pointer;
+}
+
+/* Backdrop */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+}
+
+/* Code text */
+code,
+.mono {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+}
